@@ -13,6 +13,6 @@ export function Nav(){
   for(let i=0;i<8;i++){const s=document.createElement("span");s.className="petal";s.textContent=["🌸","✨","💜","🌼"][i%4];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.setProperty("--x",Math.cos(i*.8)*70+"px");s.style.setProperty("--y",Math.sin(i*.8)*70+"px");document.body.append(s);setTimeout(()=>s.remove(),700)}};
   addEventListener("click",burst);return()=>removeEventListener("click",burst)},[]);
  const item=(href:string,label:string)=><Link href={href} className={path===href?"on":""}>{label}</Link>;
- return <><header><nav><Link href="/" className="logo">📚 Jennifer’s Library</Link><div className="box">{item("/","Home")}{item("/library","Library")}{item("/add","Add a book")}</div></nav></header>
+ return <><header><nav><Link href="/" className="logo">📚 Jennifer’s Library</Link><div className="box">{item("/","Home")}{item("/library","Library")}{item("/add","Add a book")}{item("/admin","🔒 Login")}</div></nav></header>
  {path!=="/"&&<div className="back"><Link href="/">← Back to home</Link></div>}</>;
 }
